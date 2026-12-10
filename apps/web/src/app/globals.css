@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+
+/*
+ * Leadflow design tokens.
+ * The deal-stage ramp runs cool (new leads) to warm (close to signing) and is
+ * the one colour system used everywhere a stage appears: board columns,
+ * badges, the dashboard pipeline strip.
+ */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Public Sans Variable', sans-serif;
+
+  --color-ink: #182039;
+  --color-ink-soft: #4a5370;
+  --color-ink-faint: #7c849c;
+  --color-paper: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-line: #dfe3ec;
+  --color-line-strong: #c7cdda;
+
+  --color-primary: #0e7c70;
+  --color-primary-hover: #0b665c;
+  --color-primary-tint: #e3f2ef;
+  --color-danger: #b4384f;
+  --color-danger-tint: #fbe9ed;
+
+  --color-stage-lead: #8a94a8;
+  --color-stage-qualified: #3d8fb5;
+  --color-stage-proposal: #6a5acd;
+  --color-stage-negotiation: #d9922e;
+  --color-stage-won: #2e9e6a;
+  --color-stage-lost: #c25b6e;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-surface text-ink hover:bg-paper;
+  }
+  .btn-ghost {
+    @apply text-ink-soft hover:bg-paper hover:text-ink;
+  }
+  .btn-danger {
+    @apply text-danger hover:bg-danger-tint;
+  }
+  .field {
+    @apply block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-ink-soft;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-surface;
+  }
+}

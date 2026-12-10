@@ -1,0 +1,16 @@
+# Local PostgreSQL for development: `docker compose up -d`
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leadflow
+      POSTGRES_PASSWORD: leadflow
+      POSTGRES_DB: leadflow
+    ports:
+      - '5432:5432'
+    volumes:
+      - leadflow-db:/var/lib/postgresql/data
+
+volumes:
+  leadflow-db:

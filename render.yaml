@@ -1,0 +1,21 @@
+# Render Blueprint for the API (Render dashboard > New > Blueprint).
+# The database lives on Neon; paste its connection string as DATABASE_URL.
+services:
+  - type: web
+    name: leadflow-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w apps/api
+    startCommand: npm run start:prod -w apps/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGINS
+        sync: false
