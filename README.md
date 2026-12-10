@@ -10,7 +10,7 @@ Built as a full-stack TypeScript monorepo:
 | Backend | NestJS 11, GraphQL (code-first, Apollo Server 5), JWT auth, class-validator |
 | Database | PostgreSQL with Drizzle ORM and SQL migrations |
 
-**Live demo:** _add your Vercel URL here_. Click **Explore the demo workspace** on the login page; no sign-up needed.
+**Live demo:** [leadflow-mehchan.vercel.app](https://leadflow-mehchan.vercel.app). Click **Explore the demo workspace** on the login page; no sign-up needed.
 
 ## Features
 
@@ -75,7 +75,7 @@ npm run db:migrate
    - `DATABASE_URL`: the Neon connection string
    - `CORS_ORIGINS`: your Vercel URL, e.g. `https://leadflow.vercel.app`
 
-   Migrations run automatically on every start (`start:prod`). Free Render services sleep when idle, so the first request after a while takes ~30 seconds.
+   Migrations run automatically on every start (`start:prod`). Free Render services sleep when idle, so the first request after a while takes up to a minute.
 3. **Demo data** is loaded automatically the first time the API starts. To reset it later, from your machine:
    ```bash
    DATABASE_URL="<neon url>" npm run db:seed
